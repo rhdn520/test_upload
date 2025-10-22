@@ -66,13 +66,66 @@ export class DbStorage implements IStorage {
     return result[0];
   }
 
-  async getRecord(id: string): Promise<Record | undefined> {
-    const result = await db.select().from(records).where(eq(records.id, id)).limit(1);
+  async getRecord(id: string): Promise<any | undefined> {
+    const result = await db
+      .select({
+        id: records.id,
+        authorId: records.authorId,
+        personId: records.personId,
+        content: records.content,
+        contentOriginal: records.contentOriginal,
+        aiSuggestionApplied: records.aiSuggestionApplied,
+        timeFlag: records.timeFlag,
+        emotionCards: records.emotionCards,
+        mediaUrls: records.mediaUrls,
+        fileUrls: records.fileUrls,
+        visibility: records.visibility,
+        linkedRecordId: records.linkedRecordId,
+        createdAt: records.createdAt,
+        updatedAt: records.updatedAt,
+        author: {
+          id: users.id,
+          email: users.email,
+          name: users.name,
+          role: users.role,
+          createdAt: users.createdAt,
+        },
+      })
+      .from(records)
+      .leftJoin(users, eq(records.authorId, users.id))
+      .where(eq(records.id, id))
+      .limit(1);
+    
     return result[0];
   }
 
-  async getRecords(authorId?: string, personId?: string, limit: number = 50): Promise<Record[]> {
-    let query = db.select().from(records);
+  async getRecords(authorId?: string, personId?: string, limit: number = 50): Promise<any[]> {
+    let query = db
+      .select({
+        id: records.id,
+        authorId: records.authorId,
+        personId: records.personId,
+        content: records.content,
+        contentOriginal: records.contentOriginal,
+        aiSuggestionApplied: records.aiSuggestionApplied,
+        timeFlag: records.timeFlag,
+        emotionCards: records.emotionCards,
+        mediaUrls: records.mediaUrls,
+        fileUrls: records.fileUrls,
+        visibility: records.visibility,
+        linkedRecordId: records.linkedRecordId,
+        createdAt: records.createdAt,
+        updatedAt: records.updatedAt,
+        author: {
+          id: users.id,
+          email: users.email,
+          name: users.name,
+          role: users.role,
+          createdAt: users.createdAt,
+        },
+      })
+      .from(records)
+      .leftJoin(users, eq(records.authorId, users.id));
     
     if (authorId && personId) {
       query = query.where(and(eq(records.authorId, authorId), eq(records.personId, personId))) as any;

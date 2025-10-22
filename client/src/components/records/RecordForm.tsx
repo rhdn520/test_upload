@@ -24,10 +24,10 @@ import { EmotionSelector } from "@/components/emotion/EmotionSelector";
 import { AISuggestionPanel } from "./AISuggestionPanel";
 import { CausalLinkPanel } from "./CausalLinkPanel";
 import { Loader2, Upload, X, Image, FileText } from "lucide-react";
-import { insertRecordSchema, type EmotionType, type TimeFlag, type Record as RecordType, type User } from "@shared/schema";
+import { clientRecordSchema, type EmotionType, type TimeFlag, type Record as RecordType, type User } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 
-const formSchema = insertRecordSchema.extend({
+const formSchema = clientRecordSchema.extend({
   emotionCards: z.array(z.enum(["happy", "confused", "sad", "angry", "excited", "tired", "anxious", "calm"])).optional(),
 });
 
@@ -153,17 +153,34 @@ export function RecordForm({ personId, linkedRecord, onSubmit, onAICheck, isLoad
                     placeholder="오늘 있었던 일을 자세히 작성해주세요..."
                     className="min-h-48 resize-y"
                     {...field}
-                    onBlur={(e) => {
-                      field.onBlur();
-                      handleContentBlur();
-                    }}
                     disabled={isLoading}
                     data-testid="textarea-content"
                   />
                 </FormControl>
-                <FormDescription className="text-xs">
-                  구체적이고 명확한 기록은 학생의 성장을 더 잘 이해하는 데 도움이 됩니다
-                </FormDescription>
+                <div className="flex items-center justify-between gap-2 mt-2">
+                  <FormDescription className="text-xs flex-1">
+                    구체적이고 명확한 기록은 학생의 성장을 더 잘 이해하는 데 도움이 됩니다
+                  </FormDescription>
+                  {onAICheck && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={handleContentBlur}
+                      disabled={isLoading || isCheckingAI || !form.watch("content")?.trim()}
+                      data-testid="button-ai-neutralize"
+                    >
+                      {isCheckingAI ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          확인 중...
+                        </>
+                      ) : (
+                        "AI 감정 중립화 확인"
+                      )}
+                    </Button>
+                  )}
+                </div>
                 <FormMessage />
               </FormItem>
             )}

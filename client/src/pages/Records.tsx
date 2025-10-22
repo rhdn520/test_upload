@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { RecordTimeline } from "@/components/records/RecordTimeline";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,30 +11,31 @@ import {
 } from "@/components/ui/select";
 import { Plus, Filter } from "lucide-react";
 import { Link } from "wouter";
-import type { Record as RecordType, User, TimeFlag } from "@shared/schema";
+import type { Record as RecordType, TimeFlag } from "@shared/schema";
 
-interface RecordsPageProps {
-  records: (RecordType & { author: User; _count?: { comments: number } })[];
-  isLoading?: boolean;
-  onFilterChange?: (filter: { timeFlag?: TimeFlag }) => void;
-}
-
-export default function RecordsPage({ records, isLoading, onFilterChange }: RecordsPageProps) {
+export default function RecordsPage() {
   const [timeFlagFilter, setTimeFlagFilter] = useState<TimeFlag | "all">("all");
 
+  const { data: records = [], isLoading } = useQuery<RecordType[]>({
+    queryKey: ["/api/records"],
+  });
+
+  const filteredRecords =
+    timeFlagFilter === "all"
+      ? records
+      : records.filter((r) => r.timeFlag === timeFlagFilter);
+
   const handleTimeFlagChange = (value: string) => {
-    const newValue = value as TimeFlag | "all";
-    setTimeFlagFilter(newValue);
-    if (onFilterChange) {
-      onFilterChange({ timeFlag: newValue === "all" ? undefined : newValue });
-    }
+    setTimeFlagFilter(value as TimeFlag | "all");
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-foreground">기록</h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+            기록
+          </h1>
           <p className="text-muted-foreground mt-1">
             모든 성장의 순간을 확인하세요
           </p>
@@ -41,8 +43,7 @@ export default function RecordsPage({ records, isLoading, onFilterChange }: Reco
 
         <Link href="/records/new">
           <Button data-testid="button-create-record">
-            <Plus className="mr-2 h-4 w-4" />
-            새 기록 작성
+            <Plus className="mr-2 h-4 w-4" />새 기록 작성
           </Button>
         </Link>
       </div>
@@ -62,7 +63,7 @@ export default function RecordsPage({ records, isLoading, onFilterChange }: Reco
         </Select>
       </div>
 
-      <RecordTimeline records={records} isLoading={isLoading} />
+      <RecordTimeline records={filteredRecords} isLoading={isLoading} />
     </div>
   );
 }
