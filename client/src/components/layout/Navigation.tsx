@@ -23,19 +23,19 @@ export function Navigation({ className }: NavigationProps) {
         const Icon = item.icon;
 
         return (
-          <Link key={item.href} href={item.href}>
-            <a
-              className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover-elevate active-elevate-2",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground"
-              )}
-              data-testid={item.testId}
-            >
-              <Icon className="h-5 w-5" />
-              <span>{item.label}</span>
-            </a>
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover-elevate active-elevate-2",
+              isActive
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground"
+            )}
+            data-testid={item.testId}
+          >
+            <Icon className="h-5 w-5" />
+            <span>{item.label}</span>
           </Link>
         );
       })}
@@ -43,7 +43,6 @@ export function Navigation({ className }: NavigationProps) {
   );
 }
 
-// Mobile bottom navigation
 export function MobileNavigation({ className }: NavigationProps) {
   const [location] = useLocation();
 
@@ -55,19 +54,19 @@ export function MobileNavigation({ className }: NavigationProps) {
           const Icon = item.icon;
 
           return (
-            <Link key={item.href} href={item.href}>
-              <a
-                className={cn(
-                  "flex flex-col items-center gap-1 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover-elevate active-elevate-2",
-                  isActive
-                    ? "text-primary"
-                    : "text-muted-foreground"
-                )}
-                data-testid={`${item.testId}-mobile`}
-              >
-                <Icon className={cn("h-5 w-5", isActive && "text-primary")} />
-                <span>{item.label}</span>
-              </a>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex flex-col items-center gap-1 rounded-lg px-4 py-2 text-xs font-medium transition-colors hover-elevate active-elevate-2",
+                isActive
+                  ? "text-primary"
+                  : "text-muted-foreground"
+              )}
+              data-testid={`${item.testId}-mobile`}
+            >
+              <Icon className={cn("h-5 w-5", isActive && "text-primary")} />
+              <span>{item.label}</span>
             </Link>
           );
         })}

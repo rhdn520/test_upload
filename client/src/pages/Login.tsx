@@ -43,10 +43,12 @@ export default function LoginPage({ onLogin, isLoading }: LoginPageProps) {
           <CardFooter className="flex flex-col gap-2">
             <div className="text-sm text-muted-foreground text-center">
               계정이 없으신가요?{" "}
-              <Link href="/register">
-                <a className="text-primary hover:underline font-medium" data-testid="link-register">
-                  회원가입
-                </a>
+              <Link
+                href="/register"
+                className="text-primary hover:underline font-medium"
+                data-testid="link-register"
+              >
+                회원가입
               </Link>
             </div>
           </CardFooter>

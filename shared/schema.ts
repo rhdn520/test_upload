@@ -167,6 +167,10 @@ export const insertRecordSchema = createInsertSchema(records).omit({
   visibility: z.enum(["public", "shared", "private"]).optional(),
 });
 
+export const clientRecordSchema = insertRecordSchema.omit({
+  authorId: true,
+});
+
 export const insertCommentSchema = createInsertSchema(comments).omit({
   id: true,
   createdAt: true,
@@ -175,6 +179,11 @@ export const insertCommentSchema = createInsertSchema(comments).omit({
 });
 
 export const insertUserRelationshipSchema = createInsertSchema(userRelationships).omit({
+  id: true,
+  createdAt: true,
+});
+
+export const insertNotificationSchema = createInsertSchema(notifications).omit({
   id: true,
   createdAt: true,
 });
